@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DocuMind Enterprise</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f4f7;
+text-align:center;
+padding-top:120px;
+}
+
+.container{
+background:white;
+width:420px;
+margin:auto;
+padding:35px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px 22px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.spinner{
+margin:10px auto;
+width:25px;
+height:25px;
+border:3px solid #ddd;
+border-top:3px solid #2563eb;
+border-radius:50%;
+animation:spin 1s linear infinite;
+display:none;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+</style>
+
+<script>
+function showLoading(){
+document.getElementById("spinner").style.display="block";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>DocuMind Enterprise</h2>
+<p>Upload Corporate PDF Document</p>
+
+<form action="/upload" method="post" enctype="multipart/form-data" onsubmit="showLoading()">
+
+<input type="file" name="file" accept=".pdf" required>
+<br><br>
+
+<button type="submit">Upload PDF</button>
+
+</form>
+
+<div id="spinner" class="spinner"></div>
+
+{% if message %}
+<p style="color:green">{{message}}</p>
+<a href="/chat"><button>Go To Chat</button></a>
+{% endif %}
+
+</div>
+
+</body>
+</html>
